@@ -5,7 +5,7 @@ hình tĩnh với dữ liệu mẫu. Chúng là tài liệu thiết kế để c
 P02, không phải mã của ứng dụng
 ([ADR 0014](../../internal/adr/0014-game9k-screens-of-phase-p02-are-static-pages-in-the-hum-theme.md)).
 
-## Bốn luồng
+## Các luồng
 
 | Luồng trong bản yêu cầu | User story | Màn hình | Trạng thái |
 | --- | --- | --- | --- |
@@ -13,11 +13,14 @@ P02, không phải mã của ứng dụng
 | Vào chơi | US-02 (#46), US-03 (#47), US-04 (#48) | `choi-thu.html` | Đã dựng, chờ duyệt ở cổng |
 | Người vận hành duyệt báo cáo | US-05 (#49) | `duyet-bao-cao.html` | Đã dựng, chờ duyệt ở cổng |
 | Studio đọc báo cáo | US-06 (#50) | `bao-cao.html` | Đã dựng, chờ duyệt ở cổng |
+| Mở và theo dõi một lượt chơi thử | US-10 (#54), US-07 (#51) | `luot-choi-thu.html` | Đã dựng, chờ duyệt ở cổng |
 
-Bốn luồng này là phạm vi bản yêu cầu đặt cho pha P02 (mục 12 của
-`../01-requirements/PRD.md`). Bốn user story còn lại **chưa có màn hình**:
-US-07 (#51, phí không đổi theo kết quả) và US-10 (#54, mở và theo dõi một lượt
-chơi thử) thuộc nhóm "phải có"; US-08 (#52) và US-09 (#53) thuộc nhóm "nên có".
+Bốn luồng đầu là phạm vi bản yêu cầu đặt cho pha P02 (mục 12 của
+`../01-requirements/PRD.md`). Luồng thứ năm được thêm theo lệnh của chủ dự án
+ngày 2026-11-29, trước khi qua cổng; màn hình của nó cũng vẽ luôn quy tắc của
+US-07, vì phí và sổ thu chi nằm ở đó. Hai user story còn lại **chưa có màn
+hình**, cả hai thuộc nhóm "nên có": US-08 (#52, agent chơi thử) và US-09 (#53,
+trang phiên bản).
 
 Bảng ở bản trước của tệp này ghi US-02 vào luồng gửi phiên bản. Điều đó sai:
 theo bản yêu cầu, US-02 là "người chơi thử vào chơi".
@@ -28,8 +31,8 @@ các màn hình khác phải sinh ra đúng dữ liệu mà nó hiển thị.
 ## Xem ở đâu
 
 - Trên bản xem thử của pull request: `/game9k/02-ux/nop-phien-ban`,
-  `/game9k/02-ux/choi-thu`, `/game9k/02-ux/duyet-bao-cao` và
-  `/game9k/02-ux/bao-cao`.
+  `/game9k/02-ux/luot-choi-thu`, `/game9k/02-ux/choi-thu`,
+  `/game9k/02-ux/duyet-bao-cao` và `/game9k/02-ux/bao-cao`.
 - Trên máy: `npm run build`, rồi `npm run preview`, rồi mở
   <http://localhost:3000/game9k/02-ux/bao-cao>.
 
@@ -158,7 +161,53 @@ Những thứ màn hình này **chưa vẽ** hoặc tự đặt ra, vì bản y�
   băm";
 - thanh tiến độ khi tải một gói lớn lên máy chủ, và lỗi mạng giữa chừng;
 - xoá một phiên bản, và trang riêng của từng phiên bản (US-09);
-- bước tiếp theo "mở lượt chơi thử cho phiên bản này" (US-10).
+- liên kết từ một phiên bản vừa tạo sang màn hình mở lượt chơi thử. Màn hình
+  đó có rồi (`luot-choi-thu`), nhưng hai màn hình chưa dẫn sang nhau.
+
+### Người vận hành mở và theo dõi một lượt chơi thử (`luot-choi-thu`)
+
+| Địa chỉ | Trạng thái |
+| --- | --- |
+| `?state=new` | Biểu mẫu mở lượt: phiên bản, chỉ dẫn, câu hỏi, phí, người chơi thử (mặc định) |
+| `?state=open` | Vừa mở: mỗi người một đường dẫn mời, chưa ai chơi, phí còn sửa được |
+| `?state=running` | Đang chạy: 3 trên 5 người đã chơi xong, phí đã chốt |
+| `?state=closed` | Đã đóng: không đường dẫn nào còn dùng được, có lối sang màn hình duyệt báo cáo |
+| `?state=empty` | Chưa có phiên bản nào để mở lượt |
+| `?state=loading` | Đang tải |
+| `?state=error` | Không tải được |
+
+Màn hình này bấm được. Các kịch bản của US-10 và US-07 thử như sau:
+
+1. Ở "Mở lượt", sửa tên người chơi thử và phí rồi bấm "Mở lượt chơi thử": trang
+   tạo cho mỗi người một đường dẫn mời riêng và ghi tình trạng của từng người.
+   Bỏ trống một ô thì trang báo lỗi ở ô đó.
+2. Ở "Vừa mở", phí còn sửa được. Ở "Đang chạy" và "Đã đóng", ô sửa phí không còn;
+   trang ghi phí đã chốt lúc phiên chơi đầu tiên bắt đầu (US-07).
+3. Nhập thưởng đã trả cho từng người: phí thu, tổng thưởng và phần chênh được
+   cộng lại ngay.
+4. "Thu hồi" làm đường dẫn của một người chưa chơi xong hết dùng được; "Cấp lại"
+   đảo lại việc đó. "Chép" đưa đường dẫn vào bộ nhớ tạm.
+5. "Đóng lượt chơi thử" hỏi lại một lần rồi chuyển sang "Đã đóng".
+
+`luot.js` đóng vai máy chủ. Bấm một trạng thái ở dải trên cùng là tải lại trang,
+tức là về lượt mẫu; lượt bạn tự mở chỉ còn khi đi tiếp bằng các nút trong trang.
+
+Những thứ màn hình này **chưa vẽ** hoặc tự đặt ra, vì bản yêu cầu chưa nói:
+
+- kịch bản "khởi động lại không làm mất số đo" (FR-08). Đó là tính chất của máy
+  chủ, màn hình không chứng minh được; nó phải thành một bài kiểm thử ở pha P04;
+- các con số tiền (phí 3.000.000 ₫, thưởng 100.000 ₫ mỗi người). Chúng là số
+  mẫu, chưa có nguồn, và không phải giá đề xuất;
+- việc đóng một lượt, và việc đóng lượt làm mọi đường dẫn hết dùng được. Bản yêu
+  cầu chỉ nói đường dẫn mời "thu hồi được";
+- "Cấp lại" dùng lại đường dẫn cũ hay tạo đường dẫn mới;
+- ngày bắt đầu và ngày kết thúc dự kiến của lượt, và số người tối thiểu;
+- thêm hay bớt người chơi thử sau khi lượt đã mở; sửa chỉ dẫn và câu hỏi sau khi
+  mở;
+- danh sách nhiều lượt chơi thử. Màn hình vẽ một lượt;
+- ghi ngày studio trả phí, và ngày trả thưởng cho từng người;
+- địa chỉ thật của đường dẫn mời. `playtest.example` là tên miền giữ chỗ; nơi
+  chạy chưa được chọn (#55).
 
 ## Tệp
 
@@ -173,6 +222,8 @@ Những thứ màn hình này **chưa vẽ** hoặc tự đặt ra, vì bản y�
 | `choi-thu.js` | Hành vi của màn hình vào chơi: đồng ý, khung game, đồng hồ, lỗi, câu hỏi. Chứa game mẫu |
 | `nop-phien-ban.html` | Màn hình người vận hành gửi phiên bản |
 | `nop.js` | Hành vi của màn hình gửi phiên bản: mã băm, đọc mục lục `.zip`, gói trùng, từ chối |
+| `luot-choi-thu.html` | Màn hình người vận hành mở và theo dõi một lượt chơi thử |
+| `luot.js` | Hành vi của màn hình lượt chơi thử: mở lượt, đường dẫn mời, thu hồi, sổ thu chi, đóng lượt |
 | `preview.js` | Đổi trạng thái theo địa chỉ; ghi phát hiện đang mở vào địa chỉ; cho các tệp trên biết trạng thái đang hiện |
 
 ## Kiểu chữ
@@ -225,6 +276,8 @@ Chạy với Hallmark ở commit `04977e1`, cách chạy nằm ở `../research/
 | 2026-11-29 | Dựng hình, màn hình vào chơi, tám trạng thái | 0 FAIL, 0 REFLEX, 0 WARN |
 | 2026-11-29 | Dựng hình, màn hình gửi phiên bản, tám trạng thái | 0 FAIL, 0 REFLEX, 0 WARN |
 | 2026-11-29 | Dựng hình lại, màn hình báo cáo (bốn) và màn hình duyệt (sáu) | 0 FAIL, 0 REFLEX, 0 WARN |
+| 2026-11-29 | Tĩnh, đủ năm màn hình | 0 FAIL, 0 REFLEX, 0 WARN, 1 ANSWERED (F4) |
+| 2026-11-29 | Dựng hình, màn hình lượt chơi thử, bảy trạng thái | 0 FAIL, 0 REFLEX, 0 WARN |
 
 - **F4** báo có hai kiểu nút được tô nền. Nút phụ là "giấy bìa" của Hum trên
   màu thẻ; chỉ nút chính có màu vàng. Lý do được ghi ở đầu `app.css`.
@@ -239,5 +292,9 @@ Chạy với Hallmark ở commit `04977e1`, cách chạy nằm ở `../research/
   vòng tiêu điểm khi bàn phím đi vào. Đã sửa: `choi-thu.js` đánh dấu khung đang
   giữ tiêu điểm và `app.css` vẽ vòng cho nó. Lần chạy tĩnh đầu báo một WARN về
   nhãn nút dài; đã rút ngắn nhãn.
+
+- Lần dựng hình đầu của màn hình lượt chơi thử báo một FAIL ở hai trạng thái:
+  nhãn nút "Thu hồi" xuống dòng ở 768 px. Đã sửa bằng cách không cho nút trong
+  bảng xuống dòng.
 
 Ngày ghi trong bảng là ngày theo giờ Việt Nam.

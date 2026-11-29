@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · genre: playful · theme: Hum (by request), faces replaced (by request)
- * nav: top bar · signature: a finding that opens onto the sessions behind it · states: full, empty, loading, error, refused, approved, invite, playing, questions, done, failed, closed, sending, created, same
+ * nav: top bar · signature: a finding that opens onto the sessions behind it · states: full, empty, loading, error, refused, approved, invite, playing, questions, done, failed, closed, sending, created, same, new, open, running
  * axes: light/geometric-sans/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: V, the serif body and the sans labels are not Hum, the owner replaced the faces because Chillax drew Vietnamese letters wrongly */
 /* Hallmark · answered F4 · the secondary button is Hum card stock on the card colour, and the pear fill is kept for the one action of a state */
@@ -821,6 +821,52 @@ textarea.input {
 
 .hash {
   overflow-wrap: anywhere;
+}
+
+/* The operator's playtest screen: people, invite links, the ledger. */
+
+select.input {
+  cursor: pointer;
+}
+
+.input--money {
+  max-width: 11rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table--people tbody th,
+.table--people td {
+  vertical-align: middle;
+}
+
+.table--people .input--money {
+  max-width: 8rem;
+}
+
+.table--people .btn {
+  white-space: nowrap;
+}
+
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.locked {
+  max-width: 70ch;
+  margin-top: var(--space-md);
+}
+
+.money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.again > p {
+  max-width: 70ch;
+  margin-top: var(--space-xs);
 }
 
 /* Buttons: Hum's card stock at the app's control height. */

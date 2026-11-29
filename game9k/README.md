@@ -28,14 +28,15 @@ thật; việc đầu tiên là đợt thử có thu tiền trong
 
 Pha P01 đã qua cổng ngày 2026-11-28 (pull request #44). Pha P02 bắt đầu ngày
 2026-11-28 theo lệnh của chủ dự án
-([ADR 0014](../internal/adr/0014-game9k-screens-of-phase-p02-are-static-pages-in-the-hum-theme.md)).
-Các pha sau chưa qua cổng. Cột "Bản nháp có sẵn" liệt kê thứ đã làm ở
+([ADR 0014](../internal/adr/0014-game9k-screens-of-phase-p02-are-static-pages-in-the-hum-theme.md))
+và qua cổng ngày 2026-11-29 (pull request #60), cũng theo lệnh của chủ dự án.
+Pha P03 chưa bắt đầu. Các pha sau chưa qua cổng. Cột "Bản nháp có sẵn" liệt kê thứ đã làm ở
 nơi khác. Chúng là đầu vào và chưa được thẩm định ở đây.
 
 | Pha | Đầu ra                               | Bản nháp có sẵn                                                                | Trạng thái     |
 | --- | ------------------------------------ | ------------------------------------------------------------------------------ | -------------- |
 | P01 | Bản yêu cầu sản phẩm, backlog        | `GameFun/docs/PRD.md`, whitepaper, `sources/kien-truc-kvu-kau.md`, `01-requirements/ho-chieu-goi-von.md`              | Qua cổng 2026-11-28 (#44) |
-| P02 | Màn hình được duyệt                  | <https://game9k.vercel.app> (ghi "Prototype P02 · dữ liệu mô phỏng")           | Đủ 4 luồng có màn hình (`02-ux/`); chờ chủ dự án duyệt ở cổng |
+| P02 | Màn hình được duyệt                  | <https://game9k.vercel.app> (ghi "Prototype P02 · dữ liệu mô phỏng")           | Qua cổng 2026-11-29 (#60): năm màn hình trong `02-ux/` |
 | P03 | Hợp đồng API, mô hình dữ liệu        | `GameFun/docs/02-database-schema.md`, `03-api-specification.md`                | Chưa qua cổng  |
 | P04 | Mã chạy được, có kiểm thử            | `khanhlegood1/Game9K-Starter-Kit`, <https://game9k-starter-kit-black.vercel.app> | Chưa qua cổng |
 | P05 | Yêu cầu phi chức năng, mô hình đe doạ | `GameFun/docs/05-c4-architecture-and-nfr.md`                                   | Chưa qua cổng  |
