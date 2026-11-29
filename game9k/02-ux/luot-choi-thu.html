@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Lượt chơi thử, bản xem thử P02 của Game9K Playtest</title>
+    <meta
+      name="description"
+      content="Màn hình người vận hành mở một lượt chơi thử, mời người chơi, theo dõi ai đã chơi xong và ghi sổ thu chi. Bản xem thử, dữ liệu mẫu."
+    />
+    <link rel="stylesheet" href="./app.css" />
+    <script src="./preview.js" defer></script>
+    <script src="./luot.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#noi-dung">Tới nội dung</a>
+
+    <aside class="preview" aria-label="Thông tin bản xem thử">
+      <div class="container shell preview__in">
+        <p>
+          Bản xem thử của pha P02. Mọi tên, ngày và số liệu là dữ liệu mẫu, và
+          không có gì được lưu.
+        </p>
+        <ul class="views" aria-label="Trạng thái của màn hình">
+          <li class="views__label">Trạng thái</li>
+          <li>
+            <a href="?state=new" data-view-link="new" aria-current="page"
+              >Mở lượt</a
+            >
+          </li>
+          <li><a href="?state=open" data-view-link="open">Vừa mở</a></li>
+          <li>
+            <a href="?state=running" data-view-link="running">Đang chạy</a>
+          </li>
+          <li><a href="?state=closed" data-view-link="closed">Đã đóng</a></li>
+          <li><a href="?state=empty" data-view-link="empty">Chưa có gì</a></li>
+          <li>
+            <a href="?state=loading" data-view-link="loading">Đang tải</a>
+          </li>
+          <li><a href="?state=error" data-view-link="error">Lỗi</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <header class="bar">
+      <div class="container shell bar__in">
+        <a
+          class="brand"
+          href="./luot-choi-thu"
+          aria-label="Game9K Playtest, về trang mở lượt chơi thử"
+          >Game9K Playtest</a
+        >
+        <span class="bar__what">Người vận hành</span>
+      </div>
+    </header>
+
+    <main id="noi-dung" class="container shell">
+      <div class="stack" data-state="new">
+        <section class="head">
+          <h1>Mở một lượt chơi thử</h1>
+          <p class="lead">
+            Một lượt chơi thử gắn với <mark>đúng một phiên bản</mark>. Mỗi người
+            chơi thử nhận một đường dẫn mời riêng.
+          </p>
+        </section>
+
+        <form class="send" data-open novalidate>
+          <div class="field">
+            <label for="phien-ban">Phiên bản</label>
+            <select class="input" id="phien-ban" name="phien-ban">
+              <option value="9f2c41d8" data-game="Ếch Vượt Ao" selected>
+                Ếch Vượt Ao, 9f2c41d8, gửi ngày 3/12/2026
+              </option>
+              <option value="51c07be2" data-game="Ếch Vượt Ao">
+                Ếch Vượt Ao, 51c07be2, gửi ngày 20/11/2026
+              </option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="chi-dan">Chỉ dẫn cho người chơi thử</label>
+            <textarea
+              class="input"
+              id="chi-dan"
+              name="chi-dan"
+              rows="3"
+              aria-describedby="chi-dan-loi"
+            >
+Chơi từ đầu và cố qua càng nhiều màn càng tốt, trong khoảng 10 phút. Bấm “Kết thúc phiên chơi” khi bạn muốn dừng.</textarea
+            >
+            <p class="field__error" id="chi-dan-loi" hidden>
+              Lỗi: hãy ghi chỉ dẫn cho người chơi thử.
+            </p>
+          </div>
+          <div class="field">
+            <label for="cau-hoi">Câu hỏi sau phiên chơi</label>
+            <textarea
+              class="input"
+              id="cau-hoi"
+              name="cau-hoi"
+              rows="3"
+              aria-describedby="cau-hoi-goi-y cau-hoi-loi"
+            >
+Màn nào làm bạn thấy khó nhất, và vì sao?
+Có lúc nào bạn không biết phải làm gì tiếp không? Nếu có, hãy kể lại.
+Bạn có muốn chơi tiếp game này không?</textarea
+            >
+            <p class="field__hint" id="cau-hoi-goi-y">Mỗi dòng một câu hỏi.</p>
+            <p class="field__error" id="cau-hoi-loi" hidden>
+              Lỗi: hãy ghi ít nhất một câu hỏi.
+            </p>
+          </div>
+          <div class="field">
+            <label for="phi">Phí thu của studio, tính bằng đồng</label>
+            <input
+              class="input input--money"
+              type="text"
+              inputmode="numeric"
+              id="phi"
+              name="phi"
+              value="3.000.000"
+              autocomplete="off"
+              aria-describedby="phi-goi-y phi-loi"
+            />
+            <p class="field__hint" id="phi-goi-y">
+              Phí được chốt khi phiên chơi đầu tiên bắt đầu. Sau đó không sửa
+              được, dù báo cáo tốt hay xấu.
+            </p>
+            <p class="field__error" id="phi-loi" hidden>
+              Lỗi: hãy ghi phí bằng số, lớn hơn 0.
+            </p>
+          </div>
+          <div class="field">
+            <label for="nguoi-choi">Người chơi thử</label>
+            <textarea
+              class="input"
+              id="nguoi-choi"
+              name="nguoi-choi"
+              rows="5"
+              aria-describedby="nguoi-choi-goi-y nguoi-choi-loi"
+            >
+Người chơi A
+Người chơi B
+Người chơi C
+Người chơi D
+Người chơi E</textarea
+            >
+            <p class="field__hint" id="nguoi-choi-goi-y">Mỗi dòng một người.</p>
+            <p class="field__error" id="nguoi-choi-loi" hidden>
+              Lỗi: hãy ghi ít nhất một người chơi thử.
+            </p>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn--primary">
+              Mở lượt chơi thử
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="stack" data-state="open running closed" hidden>
+        <section class="head">
+          <h1>
+            Lượt chơi thử của
+            <span class="nowrap" data-out="game">Ếch Vượt Ao</span>
+          </h1>
+          <p class="lead" data-state="open">
+            Lượt đã mở và chưa ai chơi. Hãy gửi cho mỗi người đúng đường dẫn của
+            họ.
+          </p>
+          <p class="lead" data-state="running" hidden>
+            Lượt đang chạy:
+            <mark data-out="progress">3 trên 5 người đã chơi xong</mark>.
+          </p>
+          <p class="lead" data-state="closed" hidden>
+            Lượt đã đóng:
+            <mark data-out="progress-closed">5 trên 5 người đã chơi xong</mark>.
+            Không đường dẫn mời nào còn dùng được.
+          </p>
+          <dl class="facts facts--three">
+            <div>
+              <dt>Phiên bản</dt>
+              <dd>
+                <code data-out="hash">9f2c41d8</code>, tám ký tự đầu của mã băm
+              </dd>
+            </div>
+            <div>
+              <dt>Mở lúc</dt>
+              <dd data-out="opened">08:30 ngày 5 tháng 12 năm 2026</dd>
+            </div>
+            <div>
+              <dt>Đóng lúc</dt>
+              <dd data-state="open running">Chưa đóng</dd>
+              <dd data-state="closed" hidden>21:00 ngày 6 tháng 12 năm 2026</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="nguoi-choi-thu">
+          <h2 id="nguoi-choi-thu">Người chơi thử</h2>
+          <table class="table table--people">
+            <caption class="visually-hidden">
+              Mỗi người chơi thử: đường dẫn mời, tình trạng và thưởng đã trả
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Người chơi thử</th>
+                <th scope="col">Đường dẫn mời</th>
+                <th scope="col">Tình trạng</th>
+                <th scope="col">Thưởng đã trả, đồng</th>
+                <th scope="col">
+                  <span class="visually-hidden">Thu hồi đường dẫn</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody data-people></tbody>
+          </table>
+          <p class="section__note" role="status" data-said></p>
+          <p class="how">
+            Người mở đường dẫn mời sẽ thấy
+            <a href="./choi-thu">màn hình vào chơi</a>. Số đo của mỗi phiên chơi
+            hiện ở màn hình duyệt báo cáo.
+          </p>
+        </section>
+
+        <section aria-labelledby="so-thu-chi">
+          <h2 id="so-thu-chi">Sổ thu chi của lượt này</h2>
+          <div class="field" data-state="open">
+            <label for="phi-sua">Phí thu của studio, tính bằng đồng</label>
+            <input
+              class="input input--money"
+              type="text"
+              inputmode="numeric"
+              id="phi-sua"
+              name="phi-sua"
+              value="3.000.000"
+              autocomplete="off"
+              aria-describedby="phi-sua-goi-y"
+            />
+            <p class="field__hint" id="phi-sua-goi-y">
+              Còn sửa được, vì chưa phiên chơi nào bắt đầu.
+            </p>
+          </div>
+          <p class="locked" data-state="running closed" hidden>
+            Phí đã chốt lúc 09:02 ngày 5 tháng 12 năm 2026, khi phiên chơi đầu
+            tiên bắt đầu. Không thao tác nào sửa được phí từ lúc đó, dù báo cáo
+            tốt hay xấu.
+          </p>
+          <dl class="facts facts--three">
+            <div>
+              <dt>Phí thu của studio</dt>
+              <dd class="money" data-out="fee">3.000.000 ₫</dd>
+            </div>
+            <div>
+              <dt>Tổng thưởng đã trả</dt>
+              <dd class="money" data-out="paid">0 ₫</dd>
+            </div>
+            <div>
+              <dt>Phần chênh</dt>
+              <dd class="money" data-out="left">3.000.000 ₫</dd>
+            </div>
+          </dl>
+          <p class="how">
+            Tiền thật được chuyển ngoài hệ thống. Sổ này chỉ ghi lại con số
+            người vận hành nhập.
+          </p>
+        </section>
+
+        <details class="again">
+          <summary>Xem chỉ dẫn và câu hỏi của lượt này</summary>
+          <p data-out="guide">
+            Chơi từ đầu và cố qua càng nhiều màn càng tốt, trong khoảng 10 phút.
+            Bấm “Kết thúc phiên chơi” khi bạn muốn dừng.
+          </p>
+          <ol class="steps" data-out="questions">
+            <li>Màn nào làm bạn thấy khó nhất, và vì sao?</li>
+            <li>
+              Có lúc nào bạn không biết phải làm gì tiếp không? Nếu có, hãy kể
+              lại.
+            </li>
+            <li>Bạn có muốn chơi tiếp game này không?</li>
+          </ol>
+        </details>
+
+        <div class="actions" data-state="open running">
+          <button type="button" class="btn" data-close>
+            Đóng lượt chơi thử
+          </button>
+          <div class="play__sure" data-close-sure hidden>
+            <span>Đóng thì mọi đường dẫn mời hết dùng được.</span>
+            <button type="button" class="btn btn--primary" data-close-yes>
+              Đóng lượt
+            </button>
+            <button type="button" class="btn" data-close-no>Để mở</button>
+          </div>
+        </div>
+        <div class="actions" data-state="closed" hidden>
+          <a class="btn btn--primary" href="./duyet-bao-cao"
+            >Soạn và duyệt báo cáo</a
+          >
+        </div>
+      </div>
+
+      <section class="state" data-state="empty" hidden>
+        <h1>Chưa có phiên bản nào để mở lượt chơi thử</h1>
+        <p>Một lượt chơi thử cần một phiên bản. Hãy gửi gói game trước.</p>
+        <a class="btn btn--primary" href="./nop-phien-ban">Gửi phiên bản</a>
+      </section>
+
+      <section class="skel" data-state="loading" aria-busy="true" hidden>
+        <h1 class="visually-hidden">Đang tải lượt chơi thử</h1>
+        <div>
+          <i class="skel__title"></i>
+          <i class="skel__line"></i>
+        </div>
+        <div class="skel__sheets"><i></i><i></i></div>
+      </section>
+
+      <section
+        class="state state--error"
+        data-state="error"
+        role="alert"
+        hidden
+      >
+        <h1>Không tải được lượt chơi thử</h1>
+        <p>
+          Kết nối tới máy chủ bị gián đoạn nên trang chưa lấy được nội dung. Số
+          đo và sổ thu chi đã ghi vẫn còn nguyên.
+        </p>
+        <p class="state__why">Hãy tải lại.</p>
+        <a class="btn btn--primary" href="?state=running">Tải lại</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="container shell foot__in">
+        <p>Game9K Playtest. Phí của một lượt không đổi theo kết quả.</p>
+      </div>
+    </footer>
+  </body>
+</html>
