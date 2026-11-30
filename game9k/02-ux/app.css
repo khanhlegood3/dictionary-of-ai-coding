@@ -20,10 +20,18 @@
   --bar: 64px;
 }
 
+/* A finger needs a taller control than a mouse pointer does. */
+@media (pointer: coarse) {
+  :root {
+    --control: 44px;
+  }
+}
+
 body {
   background: var(--grain), var(--color-paper);
   font-weight: 400;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -446,6 +454,7 @@ main {
 }
 
 .how {
+  max-width: 72ch;
   margin-top: var(--space-md);
   color: var(--color-ink-2);
 }
@@ -472,8 +481,11 @@ main {
   color: var(--color-ink-2);
 }
 
+/* 1rem at least: a phone browser zooms the page when a field with smaller
+   text takes focus. */
 .input {
   width: 100%;
+  font-size: max(1rem, 16px);
   min-height: var(--control);
   padding: var(--space-xs) var(--space-sm);
   border: 1px solid var(--color-muted);
@@ -1024,48 +1036,16 @@ select.input {
   max-width: none;
 }
 
-/* Under 60rem: the fact and figure rows fold to two columns. */
+/* Three ranges. Laptop and wider: tables are tables. Tablet, 45rem to
+   60rem: each table row restacks as a block whose cells sit in two columns.
+   Phone, under 45rem: the same block in one column. A table never scrolls
+   sideways and never runs off the page. */
 
 @media (max-width: 60rem) {
-  .facts,
+  .facts:not(.facts--three),
   .stats,
   .skel__row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .bar__what {
-    display: none;
-  }
-
-  .terms__in,
-  .send__row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .play__bar {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .play__end {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Under 45rem: each table row restacks as a labelled block, and the row's
-   name stays first. */
-
-@media (max-width: 45rem) {
-  .finding summary {
-    grid-template-columns: auto minmax(0, 1fr);
-    padding: var(--space-md);
-  }
-
-  .finding__count {
-    grid-column: 2;
-  }
-
-  .finding__body {
-    padding: 0 var(--space-md) var(--space-md);
   }
 
   .table thead {
@@ -1117,6 +1097,73 @@ select.input {
   .table .quote {
     min-width: 0;
   }
+
+  .table--people td {
+    align-items: center;
+  }
+}
+
+/* Tablet only: the cells of a restacked row sit side by side. The row's name
+   and any cell that holds a sentence take the full width. */
+
+@media (min-width: 45.0625rem) and (max-width: 60rem) {
+  .table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-lg);
+    align-items: start;
+  }
+
+  .table tbody th,
+  .table .quote,
+  .table td:has(.err),
+  .table td:has(.invite) {
+    grid-column: 1 / -1;
+  }
+
+  .table .quote,
+  .table td:has(.err),
+  .table td:has(.invite) {
+    grid-template-columns: 9rem minmax(0, 60ch);
+  }
+}
+
+/* Phone, under 45rem. */
+
+@media (max-width: 45rem) {
+  .bar__what {
+    display: none;
+  }
+
+  .terms__in,
+  .send__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .play__bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .play__end {
+    grid-column: 1 / -1;
+  }
+
+  .finding summary {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: var(--space-md);
+  }
+
+  .finding__count {
+    grid-column: 2;
+  }
+
+  .finding__body {
+    padding: 0 var(--space-md) var(--space-md);
+  }
 }
 
 @media (max-width: 30rem) {
@@ -1129,6 +1176,50 @@ select.input {
   }
 
   .fee .btn {
+    display: flex;
+    width: fit-content;
     margin: var(--space-sm) 0 0;
+  }
+}
+
+/* A phone held sideways has little height. The bar and the page padding get
+   thinner, and the game takes what is left of the screen. */
+
+@media (max-height: 30rem) and (orientation: landscape) {
+  :root {
+    --bar: 48px;
+  }
+
+  main {
+    padding-block: var(--space-md) var(--space-xl);
+  }
+
+  .play__bar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .play__end {
+    grid-column: auto;
+  }
+
+  .frame {
+    aspect-ratio: auto;
+    height: calc(100dvh - 7rem);
+    min-height: 12rem;
+    max-height: none;
+  }
+}
+
+/* While the page asks "end the session?", the question and its two buttons
+   take a row of their own, so the title is not squeezed. */
+
+@media (max-width: 60rem) {
+  .play__bar:has(.play__sure:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .play__bar:has(.play__sure:not([hidden])) .play__end {
+    grid-column: 1 / -1;
   }
 }
