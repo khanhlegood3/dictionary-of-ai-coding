@@ -84,7 +84,7 @@ const SKILL_NAME = SERVER.name;
 const SKILL_PATH = `/.well-known/agent-skills/${SKILL_NAME}/SKILL.md`;
 
 const AUTHOR_NAME = "Lê Xuân Khánh";
-const AUTHOR_URL = "https://khanhxl.vercel.app/";
+const AUTHOR_URL = "https://xuankhanh1612.vercel.app/";
 
 // The Learn view is set in JetBrains Mono (SIL Open Font License 1.1). The
 // build copies the subsets the two languages need out of the npm package.
