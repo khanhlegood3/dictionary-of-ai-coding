@@ -133,6 +133,14 @@
   var consent = document.querySelector("[data-consent]");
   var agree = document.getElementById("dong-y");
   var agreeError = document.getElementById("dong-y-loi");
+  // Trên điện thoại, dải xem thử và thanh trên cùng chiếm gần hết màn hình.
+  // Khi vào chơi, trang cuộn tới game để đồng hồ và khung game nằm trong tầm
+  // nhìn.
+  function toGame() {
+    var top = document.querySelector(".play").getBoundingClientRect().top;
+    window.scrollTo(0, top + window.scrollY - 8);
+  }
+
   consent.addEventListener("submit", function (event) {
     event.preventDefault();
     var ok = agree.checked;
@@ -140,6 +148,7 @@
     agree.setAttribute("aria-invalid", ok ? "false" : "true");
     if (!ok) return agree.focus();
     preview.go("playing");
+    toGame();
   });
   agree.addEventListener("change", function () {
     if (agree.checked) {
@@ -172,6 +181,7 @@
 
   document.querySelector("[data-retry]").addEventListener("click", function () {
     preview.go("playing");
+    toGame();
   });
 
   document.querySelector("[data-throw]").addEventListener("click", function () {

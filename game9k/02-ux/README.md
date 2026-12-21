@@ -226,6 +226,31 @@ Những thứ màn hình này **chưa vẽ** hoặc tự đặt ra, vì bản y�
 | `luot.js` | Hành vi của màn hình lượt chơi thử: mở lượt, đường dẫn mời, thu hồi, sổ thu chi, đóng lượt |
 | `preview.js` | Đổi trạng thái theo địa chỉ; ghi phát hiện đang mở vào địa chỉ; cho các tệp trên biết trạng thái đang hiện |
 
+## Cỡ màn hình
+
+Năm màn hình dùng chung một cách co giãn, viết trong `app.css`:
+
+| Khoảng | Rộng | Bảng | Thứ khác |
+| --- | --- | --- | --- |
+| Điện thoại | dưới 45rem (720 px) | Mỗi dòng thành một khối, mỗi ô một hàng có nhãn | Một cột; nút kết thúc phiên chơi xuống hàng riêng |
+| Máy tính bảng | 45rem đến 60rem (720 đến 960 px) | Mỗi dòng thành một khối, các ô xếp hai cột; ô chứa câu dài chiếm cả hàng | Biểu mẫu và điều khoản vẫn hai cột |
+| Laptop trở lên | trên 60rem | Bảng là bảng | Nội dung rộng tối đa 1200 px; các đoạn chú thích dài bị giới hạn bề rộng cho dễ đọc |
+
+Thêm ba quy tắc không theo bề rộng:
+
+- **Màn hình chạm** (`pointer: coarse`): nút và ô nhập cao 44 px thay cho 40 px.
+- **Ô nhập** luôn có cỡ chữ từ 16 px, để trình duyệt điện thoại không tự phóng
+  to trang khi bấm vào ô.
+- **Điện thoại cầm ngang** (cao dưới 30rem): thanh trên cùng và lề mỏng lại, và
+  khung game lấy phần chiều cao còn lại. Khi người chơi bấm vào chơi, trang
+  cuộn tới game, để đồng hồ, nút kết thúc và cả khung game nằm trong một màn
+  hình.
+
+Không bảng nào cuộn ngang và không bảng nào tràn ra ngoài trang. Trước lần sửa
+ngày 2026-11-30, bảng "Tất cả phiên chơi" của màn hình báo cáo bị cắt mất cột cuối,
+và thẻ phát hiện của màn hình duyệt tràn mép phải, ở các bề rộng từ 721 đến
+khoảng 900 px (máy tính bảng cầm dọc).
+
 ## Kiểu chữ
 
 Theme Hum dùng kiểu chữ Chillax. Trên bản xem thử, Chillax hiện sai nhiều chữ
@@ -278,6 +303,8 @@ Chạy với Hallmark ở commit `04977e1`, cách chạy nằm ở `../research/
 | 2026-11-29 | Dựng hình lại, màn hình báo cáo (bốn) và màn hình duyệt (sáu) | 0 FAIL, 0 REFLEX, 0 WARN |
 | 2026-11-29 | Tĩnh, đủ năm màn hình | 0 FAIL, 0 REFLEX, 0 WARN, 1 ANSWERED (F4) |
 | 2026-11-29 | Dựng hình, màn hình lượt chơi thử, bảy trạng thái | 0 FAIL, 0 REFLEX, 0 WARN |
+| 2026-11-30 | Tĩnh, sau khi sửa co giãn | 0 FAIL, 0 REFLEX, 0 WARN, 1 ANSWERED (F4) |
+| 2026-11-30 | Dựng hình lại, cả 33 trạng thái của năm màn hình | 0 FAIL, 0 REFLEX, 0 WARN |
 
 - **F4** báo có hai kiểu nút được tô nền. Nút phụ là "giấy bìa" của Hum trên
   màu thẻ; chỉ nút chính có màu vàng. Lý do được ghi ở đầu `app.css`.
